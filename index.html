@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan Premium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #fdfcfb, #e2d1c3);
+      color: #333;
+      text-align: center;
+    }
+    .hero {
+      padding: 60px 20px;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      margin: 10px 0;
+    }
+    .names {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      color: #b08d57;
+      margin: 20px 0;
+    }
+    .card {
+      background: rgba(255,255,255,0.95);
+      margin: 20px auto;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 600px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .section {
+      margin: 30px 0;
+    }
+    button {
+      background: #b08d57;
+      border: none;
+      padding: 12px 20px;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<div class="hero">
+  <h2>Undangan Pernikahan</h2>
+  <h1>Kami Mengundang Anda</h1>
+  <div class="names">
+    Andi Yudiko Leonardo Solin <br>&<br> Fatma Ayu Ariana
+  </div>
+</div>
+
+<div class="card">
+  <div class="section">
+    <h3>Detail Acara</h3>
+    <p><strong>Tanggal:</strong> Sabtu, 07 April 2027</p>
+    <p><strong>Waktu:</strong> 10.00 WIB</p>
+    <p><strong>Tempat:</strong> Gedung / Alamat Lengkap</p>
+    <button onclick="openMap()">Buka Google Maps</button>
+  </div>
+
+  <div class="section">
+    <h3>Countdown</h3>
+    <p id="countdown"></p>
+  </div>
+
+  <div class="section">
+    <h3>Galeri</h3>
+    <div class="gallery">
+      <img src="https://source.unsplash.com/600x400/?wedding" />
+      <img src="https://source.unsplash.com/600x400/?couple" />
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Konfirmasi Kehadiran (RSVP)</h3>
+    <input type="text" id="name" placeholder="Nama Anda"><br><br>
+    <button onclick="rsvp()">Kirim</button>
+    <p id="rsvp-msg"></p>
+  </div>
+
+  <div class="section">
+    <p>Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir.</p>
+  </div>
+</div>
+
+<script>
+  function openMap() {
+    window.open('https://maps.google.com');
+  }
+
+  // Countdown
+  const eventDate = new Date("Apr 7, 2027 10:00:00").getTime();
+  const countdownEl = document.getElementById("countdown");
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+    countdownEl.innerHTML = days + " hari " + hours + " jam lagi";
+  }, 1000);
+
+  // RSVP sederhana
+  function rsvp() {
+    const name = document.getElementById("name").value;
+    document.getElementById("rsvp-msg").innerText = "Terima kasih, " + name + "!";
+  }
+</script>
+
+</body>
+</html>
